@@ -25,4 +25,25 @@ export const users = mysqlTable("users", {
 export type User = typeof users.$inferSelect;
 export type InsertUser = typeof users.$inferInsert;
 
-// TODO: Add your tables here
+/**
+ * Consultation inquiries submitted through the public contact form.
+ * These are sales leads, not platform users, so they carry their own lifecycle.
+ */
+export const inquiries = mysqlTable("inquiries", {
+  id: int("id").autoincrement().primaryKey(),
+  name: varchar("name", { length: 120 }).notNull(),
+  company: varchar("company", { length: 160 }).notNull(),
+  email: varchar("email", { length: 320 }).notNull(),
+  areaOfInterest: mysqlEnum("areaOfInterest", [
+    "it-managed-services",
+    "cloud-services",
+    "ai-data",
+    "not-sure",
+  ]).notNull(),
+  message: text("message").notNull(),
+  status: mysqlEnum("status", ["new", "contacted", "closed"]).default("new").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type Inquiry = typeof inquiries.$inferSelect;
+export type InsertInquiry = typeof inquiries.$inferInsert;

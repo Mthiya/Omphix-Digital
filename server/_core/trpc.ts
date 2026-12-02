@@ -1,10 +1,22 @@
 import { NOT_ADMIN_ERR_MSG, UNAUTHED_ERR_MSG } from '@shared/const';
 import { initTRPC, TRPCError } from "@trpc/server";
 import superjson from "superjson";
+import { ZodError } from "zod";
 import type { TrpcContext } from "./context";
 
 const t = initTRPC.context<TrpcContext>().create({
   transformer: superjson,
+  errorFormatter({ shape, error }) {
+    // Input validation failures otherwise reach the browser as a raw Zod
+    // issue array. Show people the first human-readable message instead.
+    if (error.cause instanceof ZodError) {
+      return {
+        ...shape,
+        message: error.cause.issues[0]?.message ?? "Please check the highlighted fields.",
+      };
+    }
+    return shape;
+  },
 });
 
 export const router = t.router;
