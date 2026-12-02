@@ -7,7 +7,7 @@ import { trpc } from "@/lib/trpc";
 import { AREAS_OF_INTEREST, inquirySchema, type AreaOfInterest, type InquiryInput } from "@shared/inquiry";
 
 const FIELD_CLASS =
-  "h-12 w-full rounded-xl border border-ink/10 bg-paper/70 px-4 text-base text-ink placeholder:text-slate-soft/70 transition focus:border-violet focus:bg-white focus:outline-none focus:ring-4 focus:ring-violet/10 aria-[invalid=true]:border-destructive aria-[invalid=true]:ring-destructive/10 sm:text-sm";
+  "h-12 w-full rounded-xl border border-ink/10 bg-paper/70 px-4 text-base text-ink placeholder:text-slate-soft/70 transition focus:border-violet focus:bg-white focus:outline-none focus:ring-4 focus:ring-violet/20 aria-[invalid=true]:border-destructive aria-[invalid=true]:ring-destructive/10";
 
 type ContactFormProps = {
   defaultArea?: AreaOfInterest | null;
