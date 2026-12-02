@@ -41,5 +41,5 @@
 - [x] TypeScript check and production build pass. (`pnpm check`, `pnpm build`.)
 
 ## 8. Delivery
-- [ ] Delivered change saved as a checkpoint on origin/main.
-- [ ] Preview verified through HTTP checks (page, health, route manifest, inquiry validation path).
+- [x] Delivered change saved as a checkpoint on origin/main. (Checkpoint `352ee8b3d0ec620babcf2068d439a32e0dc33d4f`.)
+- [x] Preview verified through HTTP checks (page, health, route manifest, inquiry validation path). (GET / 200, /api/health ok, /manus-routes.json 200 JSON, invalid inquiry 400 with friendly message, valid inquiry stored and test row removed.)
