@@ -7,6 +7,7 @@ import { Process } from "@/components/sections/Process";
 import { Services } from "@/components/sections/Services";
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
+import { WhatsAppSupport } from "@/components/site/WhatsAppSupport";
 import type { AreaOfInterest } from "@shared/inquiry";
 
 export default function Home() {
@@ -33,6 +34,7 @@ export default function Home() {
         <Contact selection={selection} />
       </main>
       <Footer />
+      <WhatsAppSupport />
     </div>
   );
 }
