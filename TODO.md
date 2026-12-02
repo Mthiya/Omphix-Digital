@@ -44,5 +44,5 @@
 - [x] Floating, responsive WhatsApp support button linked to the business WhatsApp account `+27 69 218 6736`, opening a new chat with the pre-filled message “Hi, I need support with Omphix Digital.” (`WhatsAppSupport.tsx`; `https://wa.me/27692186736`.)
 
 ## 9. Delivery
-- [x] Delivered change saved as a checkpoint on origin/main. (Final checkpoint `d86274afb0c3089a5156c29292aca553a9bb0697`.)
+- [x] Delivered change saved as a checkpoint on origin/main. (WhatsApp support checkpoint `cf3faabc76457986d20f0f2f2b9e9be97898251a`; prior site delivery checkpoint `d86274afb0c3089a5156c29292aca553a9bb0697`.)
 - [x] Preview verified through HTTP checks (page, health, route manifest, inquiry validation path). (GET / 200, /api/health ok, /manus-routes.json 200 JSON, invalid inquiry 400 with friendly message, valid inquiry stored and test row removed.)
